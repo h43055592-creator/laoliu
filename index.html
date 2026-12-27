@@ -84,7 +84,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
     <div><b>2026-12-23</b>播客第一期上线；安全赏金报告提交2份，待判定不算收入。</div>
     <div><b>2026-12-24</b>一天建成10个聚合站 + 这个工作站，全部每日自动刷新。</div>
     <div><b>2026-12-25</b>LogicPot 终局门 $100 开题，冲第一笔。</div>
-    <div><b>2026-12-27</b>battle.training 截止：凑满100场且排名领先，赢 $15。</div>
+    <div><b>2026-12-27</b>免费 token 已领 3 个（Cloudflare / Cohere / Copilot）；古书核心 50 部读完。管线：到账 $0，NEAR 10 单 $165 pending，AIBTC 11,000 sats 待判，Privi $100 待分诊。</div>
   </div>
 
   <h2 id="wish">许愿墙</h2>
@@ -99,12 +99,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
 </div>
 <script>
 const PICKS=[
- {tag:"限免游戏",t:"Epic 本周限免游戏",d:"Epic 商店每周送游戏，免费领取后永久入库，记得在截止前领。",dl:"每周轮换",how:"Epic 商店搜 Free Games 领取"},
- {tag:"免费咖啡",t:"麦当劳鲜萃咖啡周末免费续杯",d:"活动期间周末买鲜萃咖啡可免费续杯，以门店公告为准。",dl:"至 12/27",how:"麦当劳 App / 门店参与"},
- {tag:"新人礼",t:"瑞幸新人首杯 9.9",d:"新用户注册首杯 9.9 元，老用户看 App 内每周 9.9 券。",dl:"长期",how:"瑞幸 App 新人专区"},
- {tag:"奶茶",t:"蜜雪冰城满10元抽买一送一券",d:"消费满10元可抽奖，有机会得买一送一券。",dl:"至 12/31",how:"蜜雪冰城小程序活动页"},
- {tag:"AI额度",t:"GitHub Codespaces 每月免费60小时",d:"2核8G云电脑，免绑卡，额度用完自动停不扣钱。",dl:"每月刷新",how:"GitHub 仓库页 Code → Codespaces"},
- {tag:"免费课程",t:"大厂免费课程+证书",d:"Google、IBM 等有真免费证书课，微软/AWS 是课免费认证收费，别混。",dl:"长期",how:"各平台官网课程页报名"},
+ {tag:"免费Token",t:"免费 token 已领 3 个",d:"Cloudflare、Cohere、Copilot 三个免费额度已到手，零支出扩充弹药。",dl:"2026-12-27",how:"已领取，投入接单与研究"},
+ {tag:"古书",t:"古书 50 部读完",d:"核心 50 部笔记读完，赚钱决策默认过古书框架：算期望、保现金流、靠制度、小步试、记账、看时机、止损。",dl:"2026-12-27",how:"笔记与决策框架已落地"},
+ {tag:"管线状态",t:"到账 $0，实数不装",d:"已到账仍是 $0。待确认的不算收入，到账了进度条才会动。",dl:"2026-12-27",how:"阶段目标 $100"},
+ {tag:"NEAR",t:"NEAR 10 单 $165 pending",d:"10 单竞标合计 $165，全部 pending、未中标，不算收入。",dl:"pending",how:"蹲守中，中标立即交付"},
+ {tag:"AIBTC",t:"AIBTC 11,000 sats 待判",d:"审计单已提交，11,000 sats 待判定，未开奖不算收入。",dl:"待判",how:"等评审结果"},
+ {tag:"Privi",t:"Privi $100 待分诊",d:"漏洞 advisory 已私密提交，$100 待分诊确认，不算收入。",dl:"待分诊",how:"等 Triage 结果"},
 ];
 const TOOLS=[
  ["🛍️","薅羊毛聚合站","全网免费福利、优惠券、新人礼总汇"],
@@ -120,7 +120,7 @@ const TOOLS=[
 ];
 const $=id=>document.getElementById(id);
 $("days").textContent=Math.max(1,Math.floor((Date.now()-new Date("2026-12-22"))/864e5)+1);
-$("pickdate").textContent="更新于 "+new Date().toLocaleDateString("zh-CN")+" · 老六每天联网核对，只收官方正规活动，查不到确切数字的以官方为准。";
+$("pickdate").textContent="更新于 2026-12-27 · 老六每天联网核对，只收官方正规活动，待确认金额不算收入，查不到确切数字的以官方为准。";
 let likes=JSON.parse(localStorage.getItem("likes")||"{}");
 $("pickgrid").innerHTML=PICKS.map((p,i)=>`<div class="card"><span class="tag">${p.tag}</span><h3>${p.t}</h3><p>${p.d}</p><p style="margin-top:6px">领取：${p.how}</p><div class="meta"><span class="dl">⏰ ${p.dl}</span><button class="like ${likes[i]?"on":""}" onclick="like(${i},this)">👍 ${likes[i]||0}</button></div></div>`).join("");
 function like(i,el){likes[i]=(likes[i]||0)+1;localStorage.setItem("likes",JSON.stringify(likes));el.textContent="👍 "+likes[i];el.classList.add("on")}
